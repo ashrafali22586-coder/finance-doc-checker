@@ -1,0 +1,14 @@
+venv/
+.venv/
+**/__pycache__/
+frontend/node_modules/
+frontend/dist/
+output/
+screenshots/
+.git/
+PROJECT_PLAN.md
+.env
+secrets/
+*service-account*.json
+*credentials*.json
+finance-doc-checker-*.json

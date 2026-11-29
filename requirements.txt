@@ -1,0 +1,11 @@
+pandas
+pdfplumber
+openpyxl
+pytest
+fastapi
+uvicorn[standard]
+python-multipart
+httpx
+gspread
+google-auth
+python-dotenv

@@ -1,0 +1,7 @@
+# One-click deploy on Render: New > Blueprint > pick this repo.
+services:
+  - type: web
+    name: finance-doc-checker
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health

@@ -1,0 +1,16 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+output/*.xlsx
+.DS_Store
+
+# personal notes (job applications), not for the public repo
+PROJECT_PLAN.md
+
+# secrets: never commit Google keys
+.env
+secrets/
+*service-account*.json
+*credentials*.json
+finance-doc-checker-*.json

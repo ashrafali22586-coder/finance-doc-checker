@@ -1,0 +1,26 @@
+po_no,vendor_id,item,qty,unit_price
+PO1001,V001,Laptop,2,52000
+PO1002,V002,Printer paper (box),5,450
+PO1003,V003,Office chair,8,6800
+PO1004,V004,Monitor 24in,11,11500
+PO1005,V005,Toner cartridge,14,3200
+PO1006,V006,Network switch,17,8900
+PO1007,V007,Desk lamp,2,1250
+PO1008,V008,Whiteboard,5,2700
+PO1009,V001,Laptop,8,52000
+PO1010,V002,Printer paper (box),11,450
+PO1011,V003,Office chair,14,6800
+PO1012,V004,Monitor 24in,17,11500
+PO1013,V005,Toner cartridge,2,3200
+PO1014,V006,Network switch,5,8900
+PO1015,V007,Desk lamp,8,1250
+PO1016,V008,Whiteboard,11,2700
+PO1017,V001,Laptop,14,52000
+PO1018,V002,Printer paper (box),17,450
+PO1019,V003,Office chair,2,6800
+PO1020,V004,Monitor 24in,5,11500
+PO1021,V005,Toner cartridge,8,3200
+PO1022,V006,Network switch,11,8900
+PO1023,V007,Desk lamp,14,1250
+PO1024,V008,Whiteboard,17,2700
+PO1025,V001,Laptop,2,52000

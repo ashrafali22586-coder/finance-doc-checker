@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+/* Colour roles. Light and dark are each selected and stepped for their own surface
+   (reference data-viz palette), not an automatic inversion. */
+:root {
+  color-scheme: light;
+  --page: #f4f7fb;
+  --surface-1: #ffffff;
+  --surface-2: #f1f4f9;
+  --ink: #0b0b0b;
+  --ink-2: #4b5563;
+  --muted: #8a8f98;
+  --grid: #e6e9ef;
+  --axis: #cbd1da;
+  --border: rgba(15, 23, 42, 0.08);
+  --series-1: #2a78d6;
+  --series-1-soft: rgba(42, 120, 214, 0.12);
+  --good: #0ca30c;
+  --good-text: #006300;
+  --good-soft: rgba(12, 163, 12, 0.12);
+  --warning: #fab219;
+  --warning-text: #8a5a00;
+  --warning-soft: rgba(250, 178, 25, 0.18);
+  --critical: #d03b3b;
+  --critical-text: #b02a2a;
+  --critical-soft: rgba(208, 59, 59, 0.11);
+  --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.05);
+  --invoice: #2a78d6;
+  --invoice-soft: #e8f1fd;
+  --loan: #6250d6;
+  --loan-soft: #eeecfb;
+  --mortgage: #1baf7a;
+  --mortgage-text: #0d7a52;
+  --mortgage-soft: #e3f6ee;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d;
+  --surface-1: #1a1a19;
+  --surface-2: #232322;
+  --ink: #f0efec;
+  --ink-2: #c3c2b7;
+  --muted: #898781;
+  --grid: #2c2c2a;
+  --axis: #383835;
+  --border: rgba(255, 255, 255, 0.10);
+  --series-1: #3987e5;
+  --series-1-soft: rgba(57, 135, 229, 0.18);
+  --good: #0ca30c;
+  --good-text: #0ca30c;
+  --good-soft: rgba(12, 163, 12, 0.18);
+  --warning: #fab219;
+  --warning-text: #fab219;
+  --warning-soft: rgba(250, 178, 25, 0.16);
+  --critical: #d03b3b;
+  --critical-text: #e66767;
+  --critical-soft: rgba(208, 59, 59, 0.2);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --invoice: #3987e5;
+  --invoice-soft: rgba(57, 135, 229, 0.16);
+  --loan: #9085e9;
+  --loan-soft: rgba(144, 133, 233, 0.16);
+  --mortgage: #199e70;
+  --mortgage-text: #3fcf99;
+  --mortgage-soft: rgba(25, 158, 112, 0.16);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface-1);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--border);
+  --color-grid: var(--grid);
+  --color-brand: var(--series-1);
+  --color-brand-soft: var(--series-1-soft);
+  --color-good: var(--good);
+  --color-good-text: var(--good-text);
+  --color-good-soft: var(--good-soft);
+  --color-warning: var(--warning);
+  --color-warning-text: var(--warning-text);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-text: var(--critical-text);
+  --color-critical-soft: var(--critical-soft);
+  --shadow-card: var(--shadow);
+  --color-invoice: var(--invoice);
+  --color-invoice-soft: var(--invoice-soft);
+  --color-loan: var(--loan);
+  --color-loan-soft: var(--loan-soft);
+  --color-mortgage: var(--mortgage);
+  --color-mortgage-text: var(--mortgage-text);
+  --color-mortgage-soft: var(--mortgage-soft);
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Recharts: recessive chrome */
+.recharts-cartesian-grid line { stroke: var(--grid); }
+.recharts-cartesian-axis-line, .recharts-cartesian-axis-tick-line { stroke: var(--axis); }
+.recharts-text { fill: var(--muted); font-size: 12px; }
+.recharts-surface:focus, .recharts-wrapper:focus, .recharts-sector:focus, path:focus { outline: none; }
+
+/* Dashboard banner */
+.hero-bg { background: radial-gradient(120% 140% at 0% 0%, #dbe9fc 0%, #eef5fe 40%, #ffffff 75%), #ffffff; }
+:root[data-theme="dark"] .hero-bg { background: linear-gradient(120deg, #13233a 0%, #161c24 45%, var(--surface-1) 100%); }
