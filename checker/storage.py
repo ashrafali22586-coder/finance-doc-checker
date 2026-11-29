@@ -16,6 +16,7 @@ import csv
 import io
 import json
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -103,6 +104,13 @@ class SheetStore:
         return saved
 
 
+def clean_sheet_id(value):
+    """Accept the id, or a pasted sheet URL, with stray quotes or spaces."""
+    value = value.strip().strip('"').strip("'").strip()
+    match = re.search(r"/spreadsheets/d/([A-Za-z0-9_-]+)", value)
+    return match.group(1) if match else value
+
+
 def get_store():
     """A SheetStore if Google is configured, else None (use CSV files)."""
     try:   # local runs: read a git-ignored .env file if there is one
@@ -110,7 +118,7 @@ def get_store():
         load_dotenv(Path(__file__).resolve().parent.parent / ".env")
     except ImportError:
         pass
-    sheet_id = os.environ.get("GOOGLE_SHEET_ID", "").strip()
+    sheet_id = clean_sheet_id(os.environ.get("GOOGLE_SHEET_ID", ""))
     if not sheet_id:
         return None
     import gspread

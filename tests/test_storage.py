@@ -105,3 +105,13 @@ def test_broken_google_connection_falls_back_to_csv():
     s = State(Broken(FakeSpreadsheet()))
     assert s.store is None and "no network" in s.storage_error
     assert len(s.exceptions) == 20 and s.storage == "Local CSV (in memory)"
+
+
+@pytest.mark.parametrize("raw", [
+    "1jyl9DUkHc0gCKnA39IUilld1kXUq6clbAG379E_Zhy8",
+    '  "1jyl9DUkHc0gCKnA39IUilld1kXUq6clbAG379E_Zhy8"  ',
+    "https://docs.google.com/spreadsheets/d/1jyl9DUkHc0gCKnA39IUilld1kXUq6clbAG379E_Zhy8/edit?gid=0#gid=0",
+])
+def test_sheet_id_is_cleaned(raw):
+    from checker.storage import clean_sheet_id
+    assert clean_sheet_id(raw) == "1jyl9DUkHc0gCKnA39IUilld1kXUq6clbAG379E_Zhy8"
