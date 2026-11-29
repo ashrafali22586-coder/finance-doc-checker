@@ -47,7 +47,7 @@ export default function Run({ go }: { go: (r: string) => void }) {
   }
 
   return (
-    <div className="grid gap-6 xl:grid-cols-5">
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
       <div className="space-y-4 xl:col-span-3">
         <Card className="p-5">
           <div onDragOver={(e) => { e.preventDefault(); setDrag(true) }} onDragLeave={() => setDrag(false)}

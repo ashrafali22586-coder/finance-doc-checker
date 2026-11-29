@@ -166,10 +166,10 @@ export function Segmented<T extends string>({ value, options, onChange }: {
   value: T; options: { value: T; label: string; icon?: LucideIcon }[]; onChange: (v: T) => void
 }) {
   return (
-    <div className="inline-flex rounded-xl border border-line bg-surface-2 p-1">
+    <div className="inline-flex max-w-full overflow-x-auto rounded-xl border border-line bg-surface-2 p-1">
       {options.map(({ value: v, label, icon: Icon }) => (
         <button key={v} onClick={() => onChange(v)} aria-pressed={value === v}
-          className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition ${
+          className={`flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-3 py-1.5 text-[13px] font-medium transition ${
             value === v ? 'bg-surface text-ink shadow-card' : 'text-ink-2 hover:text-ink'}`}>
           {Icon && <Icon size={14} />} {label}
         </button>

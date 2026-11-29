@@ -25,7 +25,7 @@ export default function Dashboard({ go }: { go: (r: string) => void }) {
       <Hero summary={summary} go={go} />
 
       {/* KPI tiles */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatTile label="Documents processed" value={String(k.processed)} icon={FileStack}
           hint={<>{summary.by_type.filter((t) => t.type !== 'Total').map((t) => `${t.processed} ${t.type.toLowerCase()}s`).join(' · ')}</>} />
         <StatTile label="Accuracy" value={pct(k.accuracy)} icon={Target} tone="good"
@@ -39,7 +39,7 @@ export default function Dashboard({ go }: { go: (r: string) => void }) {
       </div>
 
       {/* Per-type cards */}
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
         {summary.by_type.filter((t) => t.type !== 'Total').map((t) => {
           const Icon = TYPE_ICON[t.type as ItemType]
           const style = TYPE_STYLE[t.type as ItemType]
@@ -71,7 +71,7 @@ export default function Dashboard({ go }: { go: (r: string) => void }) {
       </div>
 
       {/* Charts */}
-      <div className="grid gap-4 xl:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         <ChartCard title="Pass vs fail by document type" subtitle="Label shows accuracy %" icon={ChartBar}
           legend={passFailLegend} chart={<PassFailByType summary={summary} />} table={<PassFailTable summary={summary} />} />
         <ChartCard title="Turnaround time" subtitle={`Items by hours from received to processed · target ${summary.sla_hours}h`}
@@ -79,7 +79,7 @@ export default function Dashboard({ go }: { go: (r: string) => void }) {
           chart={<TurnaroundHistogram sla={sla} height={200} />} table={<TurnaroundTable sla={sla} />} />
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-5">
         <div className="xl:col-span-2">
           <ChartCard title="Exceptions by rule" subtitle="Which checks fail most often" icon={ListChecks}
             chart={<ExceptionsByRule summary={summary} />} table={<ExceptionsByRuleTable summary={summary} />} />
@@ -117,7 +117,7 @@ export default function Dashboard({ go }: { go: (r: string) => void }) {
 
 function Skeleton() {
   return (
-    <div className="grid animate-pulse gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <div className="grid grid-cols-1 animate-pulse gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {Array.from({ length: 8 }, (_, i) => <div key={i} className="h-32 rounded-2xl bg-surface-2" />)}
     </div>
   )

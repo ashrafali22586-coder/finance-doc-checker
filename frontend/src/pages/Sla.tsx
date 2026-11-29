@@ -18,7 +18,7 @@ export default function Sla() {
 
   return (
     <div className="space-y-6">
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {summary.by_type.map((t) => (
           <StatTile key={t.type} label={t.type === 'Total' ? 'All documents' : `${t.type}s`} value={pct(t.sla_pct)}
             icon={t.type === 'Total' ? Timer : TYPE_ICON[t.type as ItemType]}

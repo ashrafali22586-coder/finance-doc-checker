@@ -26,7 +26,7 @@ export default function CalculatorPage() {
   }, [form])
 
   return (
-    <div className="grid gap-6 xl:grid-cols-5">
+    <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
       <Card className="xl:col-span-2">
         <CardHeader title="Application details" subtitle="Prefilled with M4003 from the sample data" icon={Calculator} />
         <div className="space-y-4 px-5 pb-5 pt-4">
@@ -48,7 +48,7 @@ export default function CalculatorPage() {
       <div className="space-y-4 xl:col-span-3">
         {res && (
           <>
-            <div className="grid gap-4 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <Result icon={IndianRupee} label="Monthly EMI" value={inr(res.emi)} />
               <Result icon={Percent} label="Total interest" value={inr(res.total_interest)} />
               <Result icon={IndianRupee} label="Total payable" value={inr(res.total_payable)} />
