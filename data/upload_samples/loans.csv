@@ -1,0 +1,9 @@
+loan_id,borrower,amount,interest_rate,tenure_months,kyc_id,documents_received,received_at,processed_at
+L5001,Asha Varma,150000,9.0,24,KP51000000,application_form;id_proof;kyc;agreement,2026-12-02 10:00,2026-12-02 14:00
+L5002,Bala Murugan,210000,9.75,36,KP51001111,application_form;id_proof;kyc;agreement,2026-12-02 15:00,2026-12-02 21:00
+L5003,Charu Sen,270000,10.5,48,,application_form;id_proof;kyc;agreement,2026-12-02 20:00,2026-12-03 04:00
+L5004,Dinesh Pal,330000,11.25,60,KP51003333,application_form;id_proof;kyc;agreement,2026-12-03 01:00,2026-12-03 11:00
+L5005,Esha Roy,390000,19.25,24,KP51004444,application_form;id_proof;kyc;agreement,2026-12-03 06:00,2026-12-03 18:00
+L5006,Farhan Ali,450000,12.75,36,KP51005555,application_form;id_proof;kyc;agreement,2026-12-03 11:00,2026-12-04 01:00
+L5007,Geetha Mohan,510000,13.5,48,KP51006666,application_form;kyc,2026-12-03 16:00,2026-12-04 08:00
+L5008,Hari Krishnan,570000,14.25,60,KP51007777,application_form;id_proof;kyc;agreement,2026-12-03 21:00,2026-12-05 13:00
